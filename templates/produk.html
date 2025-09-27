@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}Menu Produk{% endblock %}
+{% block content %}
+  <h3 class="mb-3 fw-bold text-center">🍴 Menu Warkun - Tongtek</h3>
+  <div class="row">
+    {% for p in products %}
+    <div class="col-md-4 col-sm-6 mb-4">
+      <div class="card h-100">
+        <img src="{{ url_for('static', filename='noimage.png') }}" class="card-img-top" alt="Menu">
+        <div class="card-body text-center">
+          <h5 class="card-title">{{ p[1] }}</h5>
+          <p class="card-text">Harga: <b>Rp{{ "{:,.0f}".format(p[2]) }}</b></p>
+          <p class="card-text">Stok: {{ p[3] }}</p>
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+
+
+  <h4 class="mt-4 fw-bold">➕ Tambah Produk</h4>
+  <div class="card p-3">
+    <form method="post" action="{{ url_for('tambah_produk') }}">
+      <div class="mb-2">
+        <label class="form-label">Nama</label>
+        <input type="text" name="nama" class="form-control" required>
+      </div>
+      <div class="mb-2">
+        <label class="form-label">Harga</label>
+        <input type="number" name="harga" class="form-control" required>
+      </div>
+      <div class="mb-2">
+        <label class="form-label">Stok</label>
+        <input type="number" name="stok" class="form-control" required>
+      </div>
+      <button class="btn btn-custom w-100">Tambah</button>
+    </form>
+  </div>
+{% endblock %}
